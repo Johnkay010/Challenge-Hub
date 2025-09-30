@@ -1,0 +1,29 @@
+{% extends 'core/Base.html' %}
+
+{% block content %}
+<div class="auth-card">
+  <h2>Accept Challenge</h2>
+
+  {% if challenges %}
+    <ul class="list-group text-start">
+      {% for ch in challenges %}
+        <li class="list-group-item">
+          <h5 class="mb-1">{{ ch.title }}</h5>
+          <p class="mb-1">{{ ch.description|linebreaksbr }}</p>
+          {% if ch.file %}
+            <a href="{{ ch.file.url }}" target="_blank">View attachment</a><br>
+          {% endif %}
+          <small>Time limit after acceptance: {{ ch.time_limit }}</small>
+          <form method="post" class="mt-2">
+            {% csrf_token %}
+            <input type="hidden" name="challenge_id" value="{{ ch.id }}">
+            <button type="submit" class="btn btn-custom btn-sm">Accept</button>
+          </form>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No available challenges to accept.</p>
+  {% endif %}
+</div>
+{% endblock %}

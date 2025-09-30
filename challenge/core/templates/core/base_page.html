@@ -1,0 +1,12 @@
+{% extends 'core/Base.html' %}
+{% block content %}
+<div class="auth-card">
+    <h2>Main Menu</h2>
+    <p class="mb-4">Choose an action below:</p>
+
+    <div class="d-grid gap-3">
+        <a href="{% url 'create_challenge' %}" class="btn btn-custom">Create Challenge</a>
+        <a href="{% url 'accept_challenge' %}" class="btn btn-custom">Accept Challenge</a>
+    </div>
+</div>
+{% endblock %}

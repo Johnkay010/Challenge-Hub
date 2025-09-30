@@ -1,0 +1,15 @@
+{% extends 'core/Base.html' %}
+
+{% block content %}
+<div class="auth-card">
+  <h2>Create Challenge</h2>
+  <form method="post" enctype="multipart/form-data" class="mt-3">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-custom w-100 mt-2">Create</button>
+  </form>
+  <p class="mt-3 text-muted">Only admins can see this page.</p>
+</div>
+{% endblock %}
+
+
